@@ -1,0 +1,12 @@
+com\connectpro\auth\repository\UserRepository.class
+com\connectpro\auth\security\JwtAuthenticationFilter.class
+com\connectpro\auth\dto\RegisterRequest.class
+com\connectpro\auth\AuthServiceApplication.class
+com\connectpro\auth\service\CustomUserDetailsService.class
+com\connectpro\auth\security\JwtUtil.class
+com\connectpro\auth\controller\AuthController.class
+com\connectpro\auth\model\User.class
+com\connectpro\auth\config\SecurityConfig.class
+com\connectpro\auth\service\UserService.class
+com\connectpro\auth\dto\AuthResponse.class
+com\connectpro\auth\dto\LoginRequest.class

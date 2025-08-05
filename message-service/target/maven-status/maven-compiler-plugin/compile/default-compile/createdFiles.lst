@@ -1,0 +1,7 @@
+com\connectpro\message\model\Message.class
+com\connectpro\message\config\KafkaConfig.class
+com\connectpro\message\repository\MessageRepository.class
+com\connectpro\message\service\MessageListener.class
+com\connectpro\chat\model\MessageEvent.class
+com\connectpro\message\controller\MessageController.class
+com\connectpro\message\MessageServiceApplication.class

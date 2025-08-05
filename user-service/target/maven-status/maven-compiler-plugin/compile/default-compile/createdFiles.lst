@@ -1,0 +1,4 @@
+com\connectpro\user\controller\UserController.class
+com\connectpro\user\UserServiceApplication.class
+com\connectpro\user\model\UserProfile.class
+com\connectpro\user\repository\UserProfileRepository.class

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WebSocket STOMP Test Client</title>
+    <script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.0.0/bundles/stomp.umd.min.js"></script>
+    <style>
+        body { font-family: sans-serif; }
+        #log { border: 1px solid #ccc; padding: 10px; height: 300px; overflow-y: scroll; margin-top: 10px; }
+        .input-group { margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<h1>WebSocket STOMP Test Client</h1>
+
+<div class="input-group">
+    <label for="url">WebSocket URL:</label>
+    <input type="text" id="url" value="ws://localhost:8083/ws" size="50">
+    <button id="connectBtn">Connect</button>
+    <button id="disconnectBtn" disabled>Disconnect</button>
+</div>
+
+<div class="input-group">
+    <label for="chatId">Chat ID:</label>
+    <input type="text" id="chatId" value="4">
+    <button id="subscribeBtn" disabled>Subscribe</button>
+</div>
+
+<div class="input-group">
+    <label for="senderId">Sender ID:</label>
+    <input type="text" id="senderId" value="1">
+    <br>
+    <label for="message">Message:</label>
+    <input type="text" id="message" placeholder="Type your message here..." size="50">
+    <button id="sendBtn" disabled>Send</button>
+</div>
+
+<h3>Log</h3>
+<div id="log"></div>
+
+<script>
+    const connectBtn = document.getElementById('connectBtn');
+    const disconnectBtn = document.getElementById('disconnectBtn');
+    const subscribeBtn = document.getElementById('subscribeBtn');
+    const sendBtn = document.getElementById('sendBtn');
+    const logDiv = document.getElementById('log');
+
+    let stompClient = null;
+
+    function log(message) {
+        const p = document.createElement('p');
+        p.textContent = message;
+        logDiv.appendChild(p);
+        logDiv.scrollTop = logDiv.scrollHeight;
+    }
+
+    connectBtn.addEventListener('click', () => {
+        stompClient = new StompJs.Client({
+            brokerURL: document.getElementById('url').value,
+            onConnect: () => {
+                log('Connected to WebSocket server.');
+                connectBtn.disabled = true;
+                disconnectBtn.disabled = false;
+                subscribeBtn.disabled = false;
+            },
+            onStompError: (frame) => {
+                log(`Broker reported error: ${frame.headers['message']}`);
+                log(`Additional details: ${frame.body}`);
+            },
+        });
+        stompClient.activate();
+    });
+
+    disconnectBtn.addEventListener('click', () => {
+        if (stompClient) {
+            stompClient.deactivate();
+            log('Disconnected.');
+            connectBtn.disabled = false;
+            disconnectBtn.disabled = true;
+            subscribeBtn.disabled = true;
+            sendBtn.disabled = true;
+        }
+    });
+
+    subscribeBtn.addEventListener('click', () => {
+        const chatId = document.getElementById('chatId').value;
+        if (stompClient && stompClient.connected) {
+            stompClient.subscribe(`/topic/chat/${chatId}`, (message) => {
+                log(`Received: ${message.body}`);
+            });
+            log(`Subscribed to /topic/chat/${chatId}`);
+            subscribeBtn.disabled = true;
+            sendBtn.disabled = false;
+        } else {
+            log('Cannot subscribe. Not connected.');
+        }
+    });
+
+    sendBtn.addEventListener('click', () => {
+        const chatId = document.getElementById('chatId').value;
+        const senderId = document.getElementById('senderId').value;
+        const message = document.getElementById('message').value;
+        if (stompClient && stompClient.connected) {
+            const chatMessage = {
+                chatId: parseInt(chatId),
+                senderId: parseInt(senderId),
+                body: message
+            };
+            stompClient.publish({
+                destination: '/app/chat.send',
+                body: JSON.stringify(chatMessage)
+            });
+            log(`Sent: ${message}`);
+            document.getElementById('message').value = '';
+        } else {
+            log('Cannot send. Not connected.');
+        }
+    });
+
+</script>
+
+</body>
+</html>

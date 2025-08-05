@@ -1,0 +1,14 @@
+com\connectpro\chat\repository\ChatMemberRepository.class
+com\connectpro\chat\dto\ChatCreateRequest.class
+com\connectpro\chat\dto\MessageRequest.class
+com\connectpro\chat\model\MessageEvent.class
+com\connectpro\chat\repository\ChatRepository.class
+com\connectpro\chat\service\MessageProducer.class
+com\connectpro\chat\dto\ChatMessage.class
+com\connectpro\chat\model\ChatMemberId.class
+com\connectpro\chat\model\ChatMember.class
+com\connectpro\chat\model\Chat.class
+com\connectpro\chat\config\WebSocketConfig.class
+com\connectpro\chat\ChatServiceApplication.class
+com\connectpro\chat\controller\ChatController.class
+com\connectpro\chat\websocket\ChatWebSocketController.class
